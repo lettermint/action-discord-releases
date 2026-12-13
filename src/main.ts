@@ -175,9 +175,9 @@ function validateWebhookUrl(url: string): void {
     }
   } catch (error) {
     if (error instanceof Error) {
-      throw new Error(`Invalid webhook URL: ${error.message}`);
+      throw new Error(`Invalid webhook URL: ${error.message}`, { cause: error });
     }
-    throw new Error('Invalid webhook URL');
+    throw new Error('Invalid webhook URL', { cause: error });
   }
 }
 
